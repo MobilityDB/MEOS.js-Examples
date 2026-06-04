@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Animated trips - MEOS.js x DeckGL</title>
+		<link rel="stylesheet" href="./styles/trips.css" />
+	</head>
+	<body>
+		<div id="map"></div>
+		<div id="panel">
+			<a class="back" href="./index.html">← all examples</a>
+			<h1>Animated trips</h1>
+			<div id="status"><span class="spinner"></span>Loading MEOS (wasm64, ~24 MB on first load)...</div>
+			<div id="stats"></div>
+			<div id="controls" hidden>
+				<div id="transport">
+					<button id="playPause" type="button">⏸ Pause</button>
+					<label>speed
+						<select id="speed">
+							<option value="0.5">0.5x</option>
+							<option value="1" selected>1x</option>
+							<option value="2">2x</option>
+							<option value="4">4x</option>
+						</select>
+					</label>
+				</div>
+				<label>time <span id="clock"></span></label>
+				<input id="time" type="range" min="0" max="1" value="0" step="0.001" />
+				<div id="communeRow">
+					<span>Commune</span>
+					<select id="commune" title="MEOS atGeom on real boundaries">
+						<option value="">none</option>
+					</select>
+				</div>
+				<div id="toggles">
+					<label><input type="checkbox" id="colorBySpeed" /> Colour by speed (MEOS <code>speed</code>)</label>
+					<label><input type="checkbox" id="restrictTime" /> Restrict 08:10-08:40 (MEOS <code>atTime</code>)</label>
+					<label><input type="checkbox" id="showPositions" checked /> Live positions (MEOS <code>valueAtTimestamp</code>)</label>
+				</div>
+				<div id="legend" hidden>
+					<span>slow</span><div class="ramp"></div><span>fast</span>
+				</div>
+			</div>
+		</div>
+		<script type="module" src="/src/trips.ts"></script>
+	</body>
+</html>

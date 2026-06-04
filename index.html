@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>MEOS.js examples</title>
+		<link rel="stylesheet" href="./styles/landing.css" />
+	</head>
+	<body>
+		<main>
+			<h1>MEOS.js examples</h1>
+			<p class="lead">
+				Interactive demos of <a href="https://github.com/MobilityDB/MEOS.js">MEOS.js</a> - 
+				MEOS spatiotemporal types running in the browser via WebAssembly.
+			</p>
+
+			<div class="cards">
+				<a class="card" href="./trips.html">
+					<h2>Animated trips<span class="tag">DeckGL + MapLibre</span></h2>
+					<p>
+						BerlinMOD trajectories animated over a map. Colour by speed, filter to a real Brussels
+						commune, restrict a time window, and show live positions, each toggle runs a MEOS
+						operation in the browser.
+					</p>
+				</a>
+
+				<span class="card disabled">
+					<h2>Compare trips<span class="tag">soon</span></h2>
+					<p>Align two trips that happened at different times with MEOS <code>shiftScaleTime</code>.</p>
+				</span>
+			</div>
+
+			<footer>
+				Requires a browser with WebAssembly Memory64 (recent Chrome/Chromium 133+ or Firefox).
+			</footer>
+		</main>
+	</body>
+</html>

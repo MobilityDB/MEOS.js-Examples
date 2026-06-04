@@ -1,0 +1,127 @@
+html,
+body {
+	margin: 0;
+	height: 100%;
+	font-family: system-ui, sans-serif;
+}
+#map {
+	position: absolute;
+	inset: 0;
+}
+#panel {
+	position: absolute;
+	z-index: 1;
+	top: 12px;
+	left: 12px;
+	padding: 12px 14px;
+	background: rgba(20, 20, 28, 0.82);
+	color: #eee;
+	border-radius: 8px;
+	font-size: 13px;
+	max-width: 300px;
+	backdrop-filter: blur(4px);
+}
+#panel h1 {
+	font-size: 14px;
+	margin: 0 0 6px;
+}
+#panel a.back {
+	display: inline-block;
+	margin-bottom: 10px;
+	padding: 5px 11px;
+	font-size: 13px;
+	font-weight: 600;
+	color: #cfe3ff;
+	background: #2b2b38;
+	border: 1px solid #3a3a4a;
+	border-radius: 6px;
+	text-decoration: none;
+	transition: background 0.15s, color 0.15s;
+}
+#panel a.back:hover {
+	background: #4a6cff;
+	color: #fff;
+}
+#time {
+	width: 100%;
+}
+#status {
+	color: #ffd479;
+}
+#stats {
+	margin-top: 6px;
+	color: #9ad;
+	font-variant-numeric: tabular-nums;
+}
+code {
+	color: #9ad;
+}
+.spinner {
+	width: 13px;
+	height: 13px;
+	border: 2px solid rgba(255, 255, 255, 0.25);
+	border-top-color: #ffd479;
+	border-radius: 50%;
+	display: inline-block;
+	vertical-align: -2px;
+	margin-right: 6px;
+	animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+	to {
+		transform: rotate(360deg);
+	}
+}
+#transport {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 4px 0 6px;
+}
+#transport button,
+#transport select,
+#communeRow select {
+	background: #2b2b38;
+	color: #eee;
+	border: 1px solid #444;
+	border-radius: 5px;
+	padding: 3px 9px;
+	cursor: pointer;
+	font-size: 13px;
+}
+#communeRow {
+	margin-top: 8px;
+	display: flex;
+	align-items: center;
+	gap: 7px;
+}
+#communeRow select {
+	flex: 1;
+	min-width: 0; /* allow the select to shrink instead of overflowing the panel */
+}
+#toggles {
+	margin-top: 10px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+#toggles label {
+	display: flex;
+	align-items: center;
+	gap: 7px;
+	cursor: pointer;
+}
+#legend {
+	margin-top: 10px;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 12px;
+	color: #bbb;
+}
+#legend .ramp {
+	flex: 1;
+	height: 8px;
+	border-radius: 4px;
+	background: linear-gradient(90deg, #2c7bb6, #ffff8c, #d7191c);
+}
