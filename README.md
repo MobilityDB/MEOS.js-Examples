@@ -2,16 +2,16 @@
 
 Runnable examples for [MEOS.js](https://github.com/MobilityDB/MEOS.js), the WebAssembly bindings for MEOS.
 
-A landing page (`index.html`) lists the examples; each example is its own page,
-all sharing one Vite project (multi-page app). All temporal logic runs **in the
-browser** via MEOS.js.
+<p align="center">
+  <img src="public/demo.gif" width=600>
+</p>
 
 ## Examples
 
 | Page | What it shows |
 |---|---|
-| `trips.html` | **Animated trips** — BerlinMOD trajectories animated with DeckGL interleaved over a MapLibre basemap, with in-browser MEOS controls (see below). |
-| _(soon)_ | **Compare trips** — align disjoint trips with `shiftScaleTime`. |
+| `trips.html` | **Animated trips**: BerlinMOD trajectories animated with DeckGL interleaved over a MapLibre basemap, with in-browser MEOS controls (see below). |
+| `compare.html` | **Compare trips**: push one trip later in time with `shiftTime`, then overlay it on another's window with `shiftScaleTime` to compare both at equal progress. |
 
 ## Run
 
@@ -35,8 +35,8 @@ WKT  →  TGeomPoint            (MEOS.js, WebAssembly Memory64)
 
 Each control runs a MobilityDB operation client-side on the wasm module:
 
-- **Colour by speed**: `tpoint_speed` (`meos.js/deckgl` `speedSeries`): trips
-  coloured by their average instantaneous speed.
+- **Colour by speed**: `tpoint_speed` (`meos.js/deckgl` `tripsWithSpeed`): each
+  trail segment coloured by its instantaneous speed along the path.
 - **Filter to a commune** : `tpoint_at_geom` (`TGeomPoint.atGeom`): clip each
   trajectory to a real Brussels commune boundary.
 - **Restrict time window**: `temporal_at_tstzspan` (`TGeomPoint.atTsTzSpan`):
@@ -45,3 +45,19 @@ Each control runs a MobilityDB operation client-side on the wasm module:
   each mobile's interpolated position at the current time.
 - **Live stats**: trip count / data points / time span, recomputed in-browser
   as you filter.
+
+## "Compare trips" - aligning disjoint trips
+
+Real trips start at different moments and last different amounts of time, so
+comparing "where were they at the same point in their journey?" is awkward. This
+example makes that concrete on two BerlinMOD trips:
+
+- **Push B later**: `temporal_shift_time` (`TGeomPoint.shiftTime`): trip B is
+  offset by a few minutes to mimic a trip recorded at a different hour.
+- **Align B onto A**: `temporal_shift_scale_time` (`TGeomPoint.shiftScaleTime`):
+  one shift-and-scale call drops B exactly onto A's `[start, start + duration]`
+  window, so both animate in lockstep and their shapes line up at equal
+  progress.
+
+Both intervals are passed as PostgreSQL interval strings (e.g. `'25 minutes'`,
+`'1800 seconds'`); the adapter keeps the two trips on a single shared clock.

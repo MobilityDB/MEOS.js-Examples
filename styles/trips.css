@@ -97,7 +97,7 @@ code {
 }
 #communeRow select {
 	flex: 1;
-	min-width: 0; /* allow the select to shrink instead of overflowing the panel */
+	min-width: 0;
 }
 #toggles {
 	margin-top: 10px;

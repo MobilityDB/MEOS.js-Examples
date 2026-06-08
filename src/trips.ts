@@ -83,7 +83,7 @@ function hslToRgb(h: number, s: number, l: number): [number, number, number] {
 const tripColor = (i: number): [number, number, number] =>
 	hslToRgb((i * 137.508) % 360, 0.6, 0.6);
 
-// Diverging blue → yellow → red ramp (matches the legend gradient in the HTML).
+// Diverging blue -> yellow -> red ramp (matches the legend gradient in the HTML)
 const RAMP: Array<[number, [number, number, number]]> = [
 	[0, [44, 123, 182]],
 	[0.5, [255, 255, 140]],
@@ -127,7 +127,7 @@ interface ActiveView {
 	tgeoms: TGeomPoint[];
 	owned: boolean;
 	collection: TripCollection;
-	segments: Segment[] | null; // built only when "colour by speed" is on
+	segments: Segment[] | null;
 }
 
 async function main(): Promise<void> {
@@ -140,15 +140,14 @@ async function main(): Promise<void> {
 	// Base temporal points, kept alive for the whole session.
 	const baseTgeoms = wkts.map(wkt => TGeomPoint.fromString(wkt));
 
-	// Pin a stable clock from the unfiltered data: restrictions then change only
-	// *which* trips show, never the animation origin or range.
+	// Pin a stable clock from the unfiltered data: restrictions then change only *which* trips show, never the animation origin or range.
 	const baseCollection = tgeompointsToTrips(baseTgeoms);
 	const BASE_ORIGIN = baseCollection.timeOrigin;
 	const BASE_MAX = baseCollection.timeRange[1];
 	const trailLength = (BASE_MAX || 1) * 0.2;
 
 	let active: ActiveView | null = null;
-	let current = 0; // seconds, relative to BASE_ORIGIN
+	let current = 0;
 
 	const computeActive = (): { tgeoms: TGeomPoint[]; owned: boolean } => {
 		let list: TGeomPoint[] = baseTgeoms;
@@ -187,7 +186,7 @@ async function main(): Promise<void> {
 			try {
 				withSpeed = tripsWithSpeed(t, { timeOrigin: BASE_ORIGIN });
 			} catch {
-				continue; // degenerate trip (e.g. a single instant after clipping)
+				continue; // degenerate trip
 			}
 			for (const trip of withSpeed) {
 				for (let i = 0; i < trip.path.length - 1; i++) {
@@ -242,7 +241,6 @@ async function main(): Promise<void> {
 
 	const map = new maplibregl.Map({
 		container: 'map',
-		// Dark vector basemap (free, no API key): streets show, bright trips pop.
 		style: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',
 		center: [4.3675, 50.836],
 		zoom: 11.5,
@@ -346,7 +344,7 @@ async function main(): Promise<void> {
 		timeEl.value = String(currentTime);
 	};
 
-	// --- wiring -------------------------------------------------------------
+	// WIRING
 
 	for (const c of communeList) {
 		const opt = document.createElement('option');
@@ -381,7 +379,7 @@ async function main(): Promise<void> {
 
 	timeEl.addEventListener('input', () => {
 		current = Number(timeEl.value);
-		setPlaying(false); // scrubbing pauses the animation
+		setPlaying(false);
 		render(current, true);
 	});
 
@@ -398,7 +396,7 @@ async function main(): Promise<void> {
 			render(current, true);
 		});
 	};
-	bindToggle('colorBySpeed', true); // rebuilds to (re)build the speed segments
+	bindToggle('colorBySpeed', true);
 	bindToggle('restrictTime', true);
 	bindToggle('showPositions', false);
 
@@ -407,7 +405,7 @@ async function main(): Promise<void> {
 		const dt = (now - lastFrame) / 1000;
 		lastFrame = now;
 		if (playing && BASE_MAX > 0) {
-			current += dt * (BASE_MAX / 12) * speedMul; // full loop in ~12s at 1×
+			current += dt * (BASE_MAX / 12) * speedMul;
 			if (current > BASE_MAX) current = 0;
 		}
 		render(current);

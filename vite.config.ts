@@ -9,6 +9,7 @@ export default defineConfig({
 			input: {
 				main: page('index.html'),
 				trips: page('trips.html'),
+				compare: page('compare.html'),
 			},
 		},
 	},
