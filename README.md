@@ -12,6 +12,7 @@ Runnable examples for [MEOS.js](https://github.com/MobilityDB/MEOS.js), the WebA
 |---|---|
 | `trips.html` | **Animated trips**: BerlinMOD trajectories animated with DeckGL interleaved over a MapLibre basemap, with in-browser MEOS controls (see below). |
 | `compare.html` | **Compare trips**: push one trip later in time with `shiftTime`, then overlay it on another's window with `shiftScaleTime` to compare both at equal progress. |
+| `/jupyter/` | **Notebooks (JupyterLite)**: MEOS.js as an analysis library in an in-browser notebook (`TGeomPoint` length/speed/`shiftScaleTime`/`atGeom`). See [`jupyterlite/README.md`](./jupyterlite/README.md). |
 
 ## Run
 
@@ -61,3 +62,14 @@ example makes that concrete on two BerlinMOD trips:
 
 Both intervals are passed as PostgreSQL interval strings (e.g. `'25 minutes'`,
 `'1800 seconds'`); the adapter keeps the two trips on a single shared clock.
+
+## "Notebooks" - MEOS.js in JupyterLite
+
+A fully in-browser [JupyterLite](https://jupyterlite.readthedocs.io/) site with a
+JavaScript kernel, showing MEOS.js as an analysis library rather than a map
+renderer: `TGeomPoint` operations (`length`, `speed`, `shiftScaleTime`, `atGeom`)
+run cell by cell, with the wasm loaded from a CDN. It is a separate (Python-built)
+sub-project served at `/jupyter/`.
+
+See **[`jupyterlite/README.md`](./jupyterlite/README.md)** for how to build, run,
+and integrate it (`npm run build:jupyter` / `npm run build:site`).

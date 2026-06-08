@@ -4,6 +4,12 @@ import { fileURLToPath } from 'node:url';
 const page = (name: string) => fileURLToPath(new URL(name, import.meta.url));
 
 export default defineConfig({
+	// Relative base so the built site works under a sub-path (e.g. GitHub Pages
+	// project site at /<repo>/) as well as at the domain root.
+	base: './',
+	// Multi-page app: disable the SPA history fallback so directory requests like
+	// /jupyter/ resolve to public/jupyter/index.html instead of the root index.
+	appType: 'mpa',
 	build: {
 		rollupOptions: {
 			input: {

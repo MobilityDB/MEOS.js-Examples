@@ -3,4 +3,12 @@ dist/
 *.log
 .DS_Store
 
+# Built JupyterLite site, served at /jupyter/ (regenerated from ./jupyterlite)
+public/jupyter/
+
+# JupyterLite sub-project build artefacts + Python venv
+jupyterlite/_output/
+jupyterlite/.jupyterlite.doit.db
+jupyterlite/.venv/
+
 .prettierrc
