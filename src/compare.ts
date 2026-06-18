@@ -23,6 +23,7 @@ import { tgeompointsToTrips, type Trip, type TripCollection } from 'meos.js/deck
 import { tripsLayer } from 'meos.js/deckgl/layer';
 
 import { loadTrajectoryWkts } from './trajectories';
+import { getTheme, mapStyle, themeColors, setupThemeToggle } from './theme';
 
 const statusEl = document.getElementById('status')!;
 const introEl = document.getElementById('intro')!;
@@ -140,9 +141,11 @@ async function main(): Promise<void> {
 		return out;
 	};
 
+	let theme = getTheme();
+
 	const map = new maplibregl.Map({
 		container: 'map',
-		style: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',
+		style: mapStyle(theme),
 		center: [4.3675, 50.836],
 		zoom: 11.5,
 	});
@@ -194,11 +197,14 @@ async function main(): Promise<void> {
 				data: posData,
 				getPosition: d => d.position,
 				getFillColor: d => d.color,
-				getLineColor: [10, 10, 14],
+				getLineColor: themeColors(theme).dotStroke,
 				lineWidthMinPixels: 1,
 				stroked: true,
 				radiusMinPixels: 7,
-				updateTriggers: { getFillColor: [state.idxA, state.idxB] },
+				updateTriggers: {
+					getFillColor: [state.idxA, state.idxB],
+					getLineColor: theme,
+				},
 			})
 		);
 
@@ -235,6 +241,12 @@ async function main(): Promise<void> {
 		playing = p;
 		playPauseEl.textContent = p ? '⏸ Pause' : '▶ Play';
 	};
+
+	setupThemeToggle(t => {
+		theme = t;
+		map.setStyle(mapStyle(t)); // deck layers reattach on the next render frame
+		render(current, true);
+	});
 
 	playPauseEl.addEventListener('click', () => setPlaying(!playing));
 	speedEl.addEventListener('change', () => {

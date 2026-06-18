@@ -1,3 +1,32 @@
+:root,
+:root[data-theme='dark'] {
+	--panel-bg: rgba(20, 20, 28, 0.82);
+	--fg: #eee;
+	--muted: #bbb;
+	--accent: #9ad;
+	--control-bg: #2b2b38;
+	--control-fg: #eee;
+	--control-border: #444;
+	--back-fg: #cfe3ff;
+	--back-bg: #2b2b38;
+	--back-border: #3a3a4a;
+	--status: #ffd479;
+	--spinner-track: rgba(255, 255, 255, 0.25);
+}
+:root[data-theme='light'] {
+	--panel-bg: rgba(255, 255, 255, 0.9);
+	--fg: #1a1a22;
+	--muted: #555;
+	--accent: #2563eb;
+	--control-bg: #fff;
+	--control-fg: #1a1a22;
+	--control-border: #c9c9d4;
+	--back-fg: #1d4ed8;
+	--back-bg: #eaf0ff;
+	--back-border: #c3d0f5;
+	--status: #b45309;
+	--spinner-track: rgba(0, 0, 0, 0.18);
+}
 html,
 body {
 	margin: 0;
@@ -14,8 +43,8 @@ body {
 	top: 12px;
 	left: 12px;
 	padding: 12px 14px;
-	background: rgba(20, 20, 28, 0.82);
-	color: #eee;
+	background: var(--panel-bg);
+	color: var(--fg);
 	border-radius: 8px;
 	font-size: 13px;
 	max-width: 300px;
@@ -25,15 +54,27 @@ body {
 	font-size: 14px;
 	margin: 0 0 6px;
 }
+.theme-toggle {
+	position: absolute;
+	top: 10px;
+	right: 10px;
+	background: var(--control-bg);
+	color: var(--control-fg);
+	border: 1px solid var(--control-border);
+	border-radius: 6px;
+	padding: 3px 9px;
+	font-size: 12px;
+	cursor: pointer;
+}
 #panel a.back {
 	display: inline-block;
 	margin-bottom: 10px;
 	padding: 5px 11px;
 	font-size: 13px;
 	font-weight: 600;
-	color: #cfe3ff;
-	background: #2b2b38;
-	border: 1px solid #3a3a4a;
+	color: var(--back-fg);
+	background: var(--back-bg);
+	border: 1px solid var(--back-border);
 	border-radius: 6px;
 	text-decoration: none;
 	transition: background 0.15s, color 0.15s;
@@ -46,21 +87,21 @@ body {
 	width: 100%;
 }
 #status {
-	color: #ffd479;
+	color: var(--status);
 }
 #stats {
 	margin-top: 6px;
-	color: #9ad;
+	color: var(--accent);
 	font-variant-numeric: tabular-nums;
 }
 code {
-	color: #9ad;
+	color: var(--accent);
 }
 .spinner {
 	width: 13px;
 	height: 13px;
-	border: 2px solid rgba(255, 255, 255, 0.25);
-	border-top-color: #ffd479;
+	border: 2px solid var(--spinner-track);
+	border-top-color: var(--status);
 	border-radius: 50%;
 	display: inline-block;
 	vertical-align: -2px;
@@ -81,9 +122,9 @@ code {
 #transport button,
 #transport select,
 #communeRow select {
-	background: #2b2b38;
-	color: #eee;
-	border: 1px solid #444;
+	background: var(--control-bg);
+	color: var(--control-fg);
+	border: 1px solid var(--control-border);
 	border-radius: 5px;
 	padding: 3px 9px;
 	cursor: pointer;
@@ -117,7 +158,7 @@ code {
 	align-items: center;
 	gap: 6px;
 	font-size: 12px;
-	color: #bbb;
+	color: var(--muted);
 }
 #legend .ramp {
 	flex: 1;

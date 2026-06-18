@@ -5,10 +5,15 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>Compare trips - MEOS.js x DeckGL</title>
 		<link rel="stylesheet" href="./styles/compare.css" />
+		<script>
+			document.documentElement.dataset.theme =
+				localStorage.getItem('meos-theme') === 'light' ? 'light' : 'dark';
+		</script>
 	</head>
 	<body>
 		<div id="map"></div>
 		<div id="panel">
+			<button id="themeToggle" class="theme-toggle" type="button">☀ Light</button>
 			<a class="back" href="./index.html">← all examples</a>
 			<h1>Compare trips</h1>
 			<div id="status"><span class="spinner"></span>Loading MEOS (wasm64, ~24 MB on first load)...</div>

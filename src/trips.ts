@@ -26,6 +26,7 @@ import {
 import { tripsLayer } from 'meos.js/deckgl/layer';
 
 import { loadTrajectoryWkts, loadCommunes } from './trajectories';
+import { getTheme, mapStyle, themeColors, setupThemeToggle } from './theme';
 
 const statusEl = document.getElementById('status')!;
 const controlsEl = document.getElementById('controls')!;
@@ -239,9 +240,11 @@ async function main(): Promise<void> {
 		return out;
 	};
 
+	let theme = getTheme();
+
 	const map = new maplibregl.Map({
 		container: 'map',
-		style: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',
+		style: mapStyle(theme),
 		center: [4.3675, 50.836],
 		zoom: 11.5,
 	});
@@ -269,6 +272,7 @@ async function main(): Promise<void> {
 	const render = (currentTime: number, force = false): void => {
 		if (!active) return;
 		const { collection, segments } = active;
+		const tc = themeColors(theme);
 
 		const layers: Layer[] = [];
 
@@ -279,8 +283,8 @@ async function main(): Promise<void> {
 					id: 'commune',
 					data: [polygonRing(commune.wkt)],
 					getPolygon: d => d,
-					getFillColor: [255, 255, 255, 18],
-					getLineColor: [255, 255, 255, 130],
+					getFillColor: tc.communeFill,
+					getLineColor: tc.communeLine,
 					lineWidthMinPixels: 1,
 					stroked: true,
 					filled: true,
@@ -328,11 +332,12 @@ async function main(): Promise<void> {
 					id: 'positions',
 					data: posData,
 					getPosition: d => d.position,
-					getFillColor: [255, 255, 255],
-					getLineColor: [10, 10, 14],
+					getFillColor: tc.dot,
+					getLineColor: tc.dotStroke,
 					lineWidthMinPixels: 1,
 					stroked: true,
 					radiusMinPixels: 6,
+					updateTriggers: { getFillColor: theme, getLineColor: theme },
 				})
 			);
 		}
@@ -366,6 +371,12 @@ async function main(): Promise<void> {
 		playing = p;
 		playPauseEl.textContent = p ? '⏸ Pause' : '▶ Play';
 	};
+
+	setupThemeToggle(t => {
+		theme = t;
+		map.setStyle(mapStyle(t)); // deck layers reattach on the next render frame
+		render(current, true);
+	});
 
 	playPauseEl.addEventListener('click', () => setPlaying(!playing));
 	speedEl.addEventListener('change', () => {
