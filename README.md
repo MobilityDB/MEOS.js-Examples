@@ -13,6 +13,7 @@ Runnable examples for [MEOS.js](https://github.com/MobilityDB/MEOS.js), the WebA
 | `trips.html` | **Animated trips**: BerlinMOD trajectories animated with DeckGL interleaved over a MapLibre basemap, with in-browser MEOS controls (see below). |
 | `compare.html` | **Compare trips**: push one trip later in time with `shiftTime`, then overlay it on another's window with `shiftScaleTime` to compare both at equal progress. |
 | `/jupyter/` | **Notebooks (JupyterLite)**: MEOS.js as an analysis library in an in-browser notebook (`TGeomPoint` length/speed/`shiftScaleTime`/`atGeom`). See [`jupyterlite/README.md`](./jupyterlite/README.md). |
+| [`notebooks/`](./notebooks) | **GitHub-viewable notebooks**: the same analysis pre-executed with outputs committed (Deno kernel), so they render directly on GitHub — no install needed. See [`notebooks/README.md`](./notebooks/README.md). |
 
 ## Run
 
@@ -73,3 +74,19 @@ sub-project served at `/jupyter/`.
 
 See **[`jupyterlite/README.md`](./jupyterlite/README.md)** for how to build, run,
 and integrate it (`npm run build:jupyter` / `npm run build:site`).
+
+## "GitHub-viewable notebooks" - pre-executed, like PyMEOS-Examples
+
+The same MEOS.js analysis, but as `.ipynb` files **executed ahead of time with
+their outputs committed**, so GitHub renders them directly (click and read — no
+install, no run). This is the [PyMEOS-Examples](https://github.com/MobilityDB/PyMEOS-Examples)
+layout, for the JavaScript bindings.
+
+They run on the **[Deno](https://deno.com/) Jupyter kernel**, which loads MEOS.js
+from npm (`npm:meos.js@1.0.2`, wasm included, Memory64 supported) and runs it
+headlessly. Since GitHub strips JavaScript from notebook outputs, results are
+emitted as JSON and **static SVG** (speed-coloured paths, polygon clipping)
+rather than interactive maps.
+
+Re-run with `npm run build:notebooks` (needs Deno on PATH). See
+**[`notebooks/README.md`](./notebooks/README.md)**.

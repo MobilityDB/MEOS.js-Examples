@@ -8,6 +8,7 @@
     "dev": "vite",
     "build": "vite build",
     "build:jupyter": "bash scripts/build-jupyter.sh",
+    "build:notebooks": "bash scripts/run-notebooks.sh",
     "build:site": "npm run build:jupyter && vite build",
     "preview": "vite preview"
   },
