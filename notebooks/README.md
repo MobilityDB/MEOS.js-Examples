@@ -7,6 +7,8 @@ install or run. The [JupyterLite](../jupyterlite/) site runs a notebook in the b
 | Notebook | What it does |
 |---|---|
 | [01-getting-started](./01-getting-started.ipynb) | Reads a moving point, computes its length and its speed, draws it coloured by its speed, moves it in time and clips it to a polygon |
+| [02-ais](./02-ais.ipynb) | Reads the AIS records of ships, assembles them into trips, draws them and stores them in a MobilityDB database |
+| [03-berlinmod](./03-berlinmod.ipynb) | Takes the trips of cars in Brussels apart, clips them to the communes, simplifies them, aggregates them and splits them into tiles |
 
 The notebooks of the other bindings, such as those of
 [PyMEOS-Examples](https://github.com/MobilityDB/PyMEOS-Examples), take the same steps on the same
@@ -23,6 +25,11 @@ lines it prints reach the notebook.
 curl -fsSL https://deno.land/install.sh | sh -s v2.7.14
 npm run build:notebooks
 ```
+
+`02-ais` and `03-berlinmod` read the data of the examples of MobilityDB, from a clone beside the one of
+this repository or from the folder the environment variable `MEOS_EXAMPLES` names. `02-ais` stores its
+trips in the database `DATABASE_URL` names, by default `postgresql://postgres@localhost:5432/test`,
+where the extension MobilityDB is installed, and creates the table `AISTrips` again.
 
 `build:notebooks` runs [`scripts/run-notebooks.sh`](../scripts/run-notebooks.sh), which installs the
 kernel, runs each notebook and writes its outputs in it. The CI runs the notebooks on every pull

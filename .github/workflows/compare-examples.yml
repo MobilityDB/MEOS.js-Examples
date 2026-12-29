@@ -137,6 +137,9 @@ jobs:
       # The kernel cuts what a cell prints into pieces as it comes, so the pieces are joined
       - name: The notebooks print what they hold
         working-directory: MEOS.js-examples
+        env:
+          MEOS_EXAMPLES: ${{ steps.provision.outputs.mobilitydb-src }}/meos/examples
+          DATABASE_URL: postgresql://postgres:postgres@localhost:55432/examples
         run: |
           deno jupyter --install
           python3 -m venv "$RUNNER_TEMP/jupyter"
