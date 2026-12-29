@@ -14,6 +14,7 @@ Runnable examples for [MEOS.js](https://github.com/MobilityDB/MEOS.js), the WebA
 | `compare.html` | **Compare trips**: push one trip later in time with `shiftTime`, then overlay it on another's window with `shiftScaleTime` to compare both at equal progress. |
 | `/jupyter/` | **Notebooks (JupyterLite)**: MEOS.js as an analysis library in an in-browser notebook (`TGeomPoint` length/speed/`shiftScaleTime`/`atGeom`). See [`jupyterlite/README.md`](./jupyterlite/README.md). |
 | [`notebooks/`](./notebooks) | **GitHub-viewable notebooks**: the same analysis pre-executed with outputs committed (Deno kernel), so they render directly on GitHub — no install needed. See [`notebooks/README.md`](./notebooks/README.md). |
+| [`programs/`](./programs) | **Example programs**: the C programs of `meos/examples` of MobilityDB, in TypeScript on Node.js (see [Example programs](#example-programs)). |
 
 ## Run
 
@@ -90,3 +91,63 @@ rather than interactive maps.
 
 Re-run with `npm run build:notebooks` (needs Deno on PATH). See
 **[`notebooks/README.md`](./notebooks/README.md)**.
+
+## Example programs
+
+[`programs/`](./programs) holds the ports, on MEOS.js, of the C programs in
+[meos/examples](https://github.com/MobilityDB/MobilityDB/tree/master/meos/examples) of MobilityDB,
+which the [tutorial programs of MEOS](https://www.libmeos.org/tutorialprograms/) explain. Each
+program has the name of its C program, and prints and writes the same output:
+
+| Program | What it does |
+|---|---|
+| [01_hello_world](./programs/01_hello_world.ts), [01_hello_world_geodetic](./programs/01_hello_world_geodetic.ts) | Prints temporal points as WKT and MF-JSON |
+| [02_ais_read](./programs/02_ais_read.ts) | Reads AIS records from a CSV file |
+| [03_ais_assemble](./programs/03_ais_assemble.ts), [03_berlinmod_assemble](./programs/03_berlinmod_assemble.ts) | Assembles instants into trips |
+| [04_ais_store](./programs/04_ais_store.ts) | Stores AIS records in a MobilityDB database |
+| [04_ais_stream_db](./programs/04_ais_stream_db.ts), [04_ais_stream_file](./programs/04_ais_stream_file.ts) | Streams AIS records to a database or a file through expandable sequences |
+| [05_berlinmod_disassemble](./programs/05_berlinmod_disassemble.ts) | Disassembles trips into instants |
+| [06_berlinmod_clip](./programs/06_berlinmod_clip.ts) | Clips trips to the communes of Brussels |
+| [07_berlinmod_tile](./programs/07_berlinmod_tile.ts) | Splits trips and their speed by tiles |
+| [08_berlinmod_simplify](./programs/08_berlinmod_simplify.ts) | Simplifies trips |
+| [09_berlinmod_aggregate](./programs/09_berlinmod_aggregate.ts) | Computes the extent and the temporal count of trips |
+| [ais_transform](./programs/ais_transform.ts), [floatspanset_agg](./programs/floatspanset_agg.ts), [geo_inout](./programs/geo_inout.ts) | Transforms coordinates, aggregates span sets, reads and writes geometries |
+
+`common.ts` holds what several programs share: the readers of the CSV files and the expandable
+sequences.
+
+The programs use the main branch of MEOS.js, from a clone beside the one of this repository, and
+Node.js 24 or later, which runs their TypeScript as it is. The WebAssembly module of MEOS.js is
+built with Docker. The programs read the data of MobilityDB, so they run from its folder
+`meos/examples`:
+
+```bash
+git clone https://github.com/MobilityDB/MobilityDB.git
+git clone https://github.com/MobilityDB/MEOS.js.git
+git clone https://github.com/MobilityDB/MEOS.js-examples.git
+cd MEOS.js
+npm ci
+npm run build:wasm
+npm run build
+cd ../MEOS.js-examples/programs
+npm ci
+cd ../../MobilityDB/meos/examples
+node ../../../MEOS.js-examples/programs/02_ais_read.ts
+```
+
+`04_ais_store` and `04_ais_stream_db` store their data in a database with the MobilityDB
+extension, whose connection string is their argument, such as
+`"host=localhost user=postgres dbname=test"`. They create the tables `AISInstants` and `AISTrips`
+again.
+
+`tools/compare_examples.py` runs each C program and its JavaScript port and fails when their output
+differs. The CI runs it on every pull request and every day. It takes the C library of MEOS, which
+`pkg-config` finds under the name `meos`:
+
+```bash
+python3 tools/compare_examples.py --conninfo "<connection string>" ../MobilityDB
+```
+
+## License
+
+The examples are provided under the [PostgreSQL License](./LICENSE).
