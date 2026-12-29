@@ -1,54 +1,32 @@
-# MEOS.js — GitHub-viewable notebooks
+# MEOS.js notebooks
 
-These notebooks use [MEOS.js](https://github.com/MobilityDB/MEOS.js) (the
-WebAssembly bindings for MEOS / MobilityDB) as a JavaScript analysis library.
-Unlike the in-browser [JupyterLite](../jupyterlite/) site, they are **executed
-ahead of time with their outputs committed**, so they render **directly on
-GitHub** — click a notebook and read the results, no install or run needed. This
-mirrors how [PyMEOS-Examples](https://github.com/MobilityDB/PyMEOS-Examples) is
-laid out, but for the JavaScript bindings.
+These notebooks use [MEOS.js](https://github.com/MobilityDB/MEOS.js), the JavaScript binding of MEOS,
+as an analysis library. They hold their outputs, so GitHub shows their results with nothing to
+install or run. The [JupyterLite](../jupyterlite/) site runs a notebook in the browser.
 
-## Notebooks
-
-| File | Shows |
+| Notebook | What it does |
 |---|---|
-| [`01-getting-started.ipynb`](./01-getting-started.ipynb) | Load MEOS.js, build a `TGeomPoint`, then `length` / `tpoint_speed` / `shiftScaleTime` / `atGeom`, with static SVG plots (speed-coloured path; clip to a polygon). |
+| [01-getting-started](./01-getting-started.ipynb) | Reads a moving point, computes its length and its speed, draws it coloured by its speed, moves it in time and clips it to a polygon |
 
-## How it works
+The notebooks of the other bindings, such as those of
+[PyMEOS-Examples](https://github.com/MobilityDB/PyMEOS-Examples), take the same steps on the same
+trips.
 
-GitHub's notebook viewer **does not execute** notebooks — it only shows the
-outputs saved in the file. So two things matter:
+## Running them
 
-1. **A kernel that runs JavaScript headlessly.** We use the
-   [Deno](https://deno.com/) Jupyter kernel. Deno can load MEOS.js straight from
-   npm with the `npm:meos.js@1.0.2` specifier (wasm included), and its V8 has the
-   **WebAssembly Memory64** support MEOS needs — so there is no install step for
-   the library itself.
-
-   > The CDN/ESM entry that the deck.gl demos use does **not** work under Deno:
-   > its Emscripten loader takes the Node path and tries to `require()` the wasm
-   > by URL. The `npm:` specifier resolves the wasm to a real file, which works.
-
-2. **Outputs GitHub will render — i.e. static ones.** GitHub strips JavaScript
-   from notebook HTML for security, so interactive deck.gl maps would not show.
-   These notebooks therefore emit JSON and **SVG** (via
-   `Deno.jupyter.display(..., { raw: true })`). For interactive maps, use the
-   deck.gl demos (`trips.html`, `compare.html`) or the JupyterLite site.
-
-   Note: the Deno kernel does **not** auto-print a cell's last value under
-   `nbconvert`, so each notebook displays results explicitly with small `show()`
-   / `plot()` helpers.
-
-## Re-running them
+The notebooks run on the Jupyter kernel of [Deno](https://deno.com/), with the main branch of MEOS.js,
+built in a clone beside the one of this repository as the [README](../README.md#example-programs)
+states. The version of Deno is 2.7.14: in the kernels of 2.8 and 2.9, a cell can end before the last
+lines it prints reach the notebook.
 
 ```bash
-# 1. Install Deno (once): https://deno.com/
-curl -fsSL https://deno.land/install.sh | sh
-
-# 2. Execute every notebook and bake outputs back into the .ipynb files
+curl -fsSL https://deno.land/install.sh | sh -s v2.7.14
 npm run build:notebooks
 ```
 
-`build:notebooks` runs [`scripts/run-notebooks.sh`](../scripts/run-notebooks.sh):
-it registers the Deno kernel (`deno jupyter --install`) and runs
-`jupyter nbconvert --execute` (reusing the JupyterLite venv for nbconvert).
+`build:notebooks` runs [`scripts/run-notebooks.sh`](../scripts/run-notebooks.sh), which installs the
+kernel, runs each notebook and writes its outputs in it. The CI runs the notebooks on every pull
+request and every day, and fails when what they print differs from what they hold.
+
+GitHub runs no JavaScript of a notebook, so the drawings are SVG images. The interactive maps are the
+pages `trips.html` and `compare.html`.

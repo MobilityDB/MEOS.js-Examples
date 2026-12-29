@@ -127,3 +127,26 @@ jobs:
         env:
           PKG_CONFIG_PATH: ${{ steps.provision.outputs.libmeos-prefix }}/lib/pkgconfig
           LD_LIBRARY_PATH: ${{ steps.provision.outputs.libmeos-prefix }}/lib
+
+      # In the kernels of Deno 2.8 and 2.9 a cell can end before its last lines reach the notebook
+      - name: Install Deno
+        uses: denoland/setup-deno@v2
+        with:
+          deno-version: 2.7.14
+
+      # The kernel cuts what a cell prints into pieces as it comes, so the pieces are joined
+      - name: The notebooks print what they hold
+        working-directory: MEOS.js-examples
+        run: |
+          deno jupyter --install
+          python3 -m venv "$RUNNER_TEMP/jupyter"
+          "$RUNNER_TEMP/jupyter/bin/pip" install nbconvert ipykernel
+          printed() {
+            jq -j '.cells[].outputs[]? | select(.name == "stdout") | .text | add' "$1"
+          }
+          for notebook in notebooks/*.ipynb; do
+            printed "$notebook" > "$RUNNER_TEMP/held.txt"
+            test -s "$RUNNER_TEMP/held.txt"
+            "$RUNNER_TEMP/jupyter/bin/jupyter" nbconvert --to notebook --execute --inplace "$notebook"
+            printed "$notebook" | diff "$RUNNER_TEMP/held.txt" -
+          done
