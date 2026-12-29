@@ -3,15 +3,16 @@
 # outputs back into the .ipynb files, so they render on GitHub without anyone
 # having to run them. Re-run this whenever a notebook's code changes.
 #
-# Needs Deno (https://deno.com/) on PATH. Reuses the JupyterLite venv for
-# `jupyter nbconvert` (it already ships it); creates that venv if missing.
+# Needs Deno 2.7.14 (https://deno.com/) on PATH and MEOS.js built in a clone beside
+# this repository. Reuses the JupyterLite venv for `jupyter nbconvert` (it already
+# ships it); creates that venv if missing.
 set -euo pipefail
 
 here="$(cd "$(dirname "$0")/.." && pwd)"
 venv="$here/jupyterlite/.venv"
 
 if ! command -v deno >/dev/null 2>&1; then
-  echo "✗ Deno not found. Install it: https://deno.com/  (curl -fsSL https://deno.land/install.sh | sh)" >&2
+  echo "✗ Deno not found. Install it: https://deno.com/  (curl -fsSL https://deno.land/install.sh | sh -s v2.7.14)" >&2
   exit 1
 fi
 
