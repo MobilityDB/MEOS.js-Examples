@@ -115,15 +115,15 @@ built with Docker. The programs read the data of MobilityDB, so they run from it
 ```bash
 git clone https://github.com/MobilityDB/MobilityDB.git
 git clone https://github.com/MobilityDB/MEOS.js.git
-git clone https://github.com/MobilityDB/MEOS.js-examples.git
+git clone https://github.com/MobilityDB/MEOS.js-Examples.git
 cd MEOS.js
 npm ci
 npm run build:wasm
 npm run build
-cd ../MEOS.js-examples/programs
+cd ../MEOS.js-Examples/programs
 npm ci
 cd ../../MobilityDB/meos/examples
-node ../../../MEOS.js-examples/programs/02_ais_read.ts
+node ../../../MEOS.js-Examples/programs/02_ais_read.ts
 ```
 
 `04_ais_store` and `04_ais_stream_db` store their data in a database with the MobilityDB

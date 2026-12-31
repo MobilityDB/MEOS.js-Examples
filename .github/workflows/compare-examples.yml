@@ -53,7 +53,7 @@ jobs:
       - name: Checkout the examples
         uses: actions/checkout@v7
         with:
-          path: MEOS.js-examples
+          path: MEOS.js-Examples
 
       - name: Checkout MEOS.js beside them
         uses: actions/checkout@v7
@@ -103,11 +103,11 @@ jobs:
           npm run build
 
       - name: Install the programs
-        working-directory: MEOS.js-examples/programs
+        working-directory: MEOS.js-Examples/programs
         run: npm ci --no-audit --no-fund
 
       - name: Type-check the programs
-        working-directory: MEOS.js-examples/programs
+        working-directory: MEOS.js-Examples/programs
         run: npx tsc
 
       - name: Provision libmeos
@@ -122,7 +122,7 @@ jobs:
 
       - name: The examples print what the C programs they port print
         run: >-
-          python3 MEOS.js-examples/tools/compare_examples.py --conninfo "$CONNINFO"
+          python3 MEOS.js-Examples/tools/compare_examples.py --conninfo "$CONNINFO"
           "${{ steps.provision.outputs.mobilitydb-src }}"
         env:
           PKG_CONFIG_PATH: ${{ steps.provision.outputs.libmeos-prefix }}/lib/pkgconfig
@@ -136,7 +136,7 @@ jobs:
 
       # The kernel cuts what a cell prints into pieces as it comes, so the pieces are joined
       - name: The notebooks print what they hold
-        working-directory: MEOS.js-examples
+        working-directory: MEOS.js-Examples
         env:
           MEOS_EXAMPLES: ${{ steps.provision.outputs.mobilitydb-src }}/meos/examples
           DATABASE_URL: postgresql://postgres:postgres@localhost:55432/examples
